@@ -107,3 +107,18 @@ Phase 3 素材清理与 input.md 重写（用户人工筛选后）：
 ### 遇到的问题与解决方法
 - **中文长时音频缺口加大**：A008 已被用户删除，最长中文音频变为 A001(100s=1.7min)，中文 3min/5min 档位完全无法覆盖，需用户补充
 - **无其他问题**：用户筛选结果清晰，直接基于实际文件状态重写即可
+
+## 2026-03-10 13:17
+
+### 任务内容
+对 `output/` 目录下已经涉及的模型做一次去重调研，整理每个模型的生成方式（离线 / 实时流式）、核心基座模型、主要技术创新、输入模态和长视频能力，并输出一份简表文档。
+
+### 结果与效果
+- 新增 `20260310-output-model-summary.md`，按真实模型去重整理了 17 个模型
+- 明确区分了三类范式：离线扩散、离线流式续写（非实时）、实时流式 / 自回归
+- 识别出当前 `output/` 中明确支持实时流式生成的模型主要是：LiveAvatar、LiveTalk、Self-Forcing、LongLive、SoulX-FlashTalk
+- 识别出支持长视频但本质仍是离线分块 / 续写的模型主要是：Hallo3、InfiniteTalk、LongCat-Video-Avatar、MultiTalk、StableAvatar
+
+### 遇到的问题与解决方法
+- **`output/` 目录命名存在大量实验后缀**：如 `*_newphase4`、`*_fullaudio`、`*_compare`、`*_archive`。处理方式是先按目录名归并，再按真实模型去重，避免把同一模型误算为多个条目
+- **部分模型没有统一的官方 GitHub 入口**：如 LiveTalk、SoulX-FlashTalk、LongCat-Video-Avatar。处理方式是优先采用官方 Hugging Face model card / 官方技术报告作为主来源
