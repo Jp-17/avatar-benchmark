@@ -20,3 +20,9 @@ venv/
 
 # macOS
 .DS_Store
+
+# Local dependency overlays and inference job files
+/test/shared_pydeps/
+/test/**/*.log
+/test/**/*.pid
+/test/**/*.status

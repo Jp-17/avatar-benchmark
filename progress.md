@@ -122,3 +122,33 @@ Phase 3 素材清理与 input.md 重写（用户人工筛选后）：
 ### 遇到的问题与解决方法
 - **`output/` 目录命名存在大量实验后缀**：如 `*_newphase4`、`*_fullaudio`、`*_compare`、`*_archive`。处理方式是先按目录名归并，再按真实模型去重，避免把同一模型误算为多个条目
 - **部分模型没有统一的官方 GitHub 入口**：如 LiveTalk、SoulX-FlashTalk、LongCat-Video-Avatar。处理方式是优先采用官方 Hugging Face model card / 官方技术报告作为主来源
+
+## 2026-03-22 03:18
+
+### 任务内容
+围绕“借助 Self-Forcing 的训练与蒸馏流程，将 LTX-2 系列模型蒸馏为一个可实时、自回归、流式生成的音视频生成模型”做专项可行性调研：
+1. 阅读 `progress.md`、`plan.md`、`AGENTS.md`、`info.md`、`model.md` 与已有 `20260310-output-model-summary.md`，确认项目主线和现有实时/流式模型结论
+2. 核查外部一手资料：LTX-2 官方 GitHub/文档、Self-Forcing 官方仓库/项目页、LongLive 官方仓库、LiveAvatar 官方仓库/项目页、StreamAvatar 项目页、Krea Realtime 14B 官方仓库
+3. 形成一份专项调研文档 `20260322-ltx2-self-forcing-feasibility.md`
+4. 对 `plan.md` 增补一条补充专项调研记录，避免与 benchmark 主线 Phase 混淆
+
+### 结果与效果
+- 形成了完整的专项调研文档，覆盖可行性判断、创新点分析、推荐的技术路线、代码组织建议、训练/推理流程、数据需求、资源估算和风险提示
+- 明确给出结论：该方向值得做，但第一阶段不宜直接追求“单卡 80G + 长时 + joint audio-video + 高分辨率 + 真正实时”
+- 明确建议优先版本：先做 `image + audio -> streaming video` 的 avatar 版，再逐步推进到 joint AV 与长时稳定化
+- 明确 teacher 版本风险：截至 2026-03-22，LTX-2 官方仓库 Quick Start 已指向 `LTX-2.3` 22B，而旧资料仍大量引用 19B，后续实验需先锁版本
+
+### 遇到的问题与解决方法
+- **公开资料中的 LTX-2 版本表述不一致**：官网/旧资料常写 19B，而官方 GitHub Quick Start 已切换到 `LTX-2.3` 22B。处理方式是在文档中显式写明日期和版本差异，并建议后续研发先锁定 teacher 版本
+- **“Self-Forcing 可 data-free”容易被误用到 joint AV/avatar 场景**：video-only 结论不能直接平移到嘴形同步和音画联合生成。处理方式是在文档中将 video-only 与 avatar/joint AV 两类任务分开判断，避免后续路线设定过于乐观
+
+## 2026-11-30 12:26
+
+### 任务内容
+整理 phase-3 分支中的筛选素材、实验脚本、模型测试说明和已有专项调研。为筛选素材补充索引，将本地 Python 依赖目录和运行状态文件加入忽略规则。
+
+### 结果与效果
+归档 8 个音频、10 张图像和 112 个测试目录文件。对其中 90 个 Shell 脚本执行 bash 语法检查，并解析 3 个 JSON 配置，均通过。
+
+### 遇到的问题与解决方法
+测试目录混有本地依赖副本，按路径排除。部分被忽略的本地推理记录与 master 同名文件内容不同，使用独立工作树保留各自版本。

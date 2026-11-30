@@ -6,6 +6,12 @@
 
 ---
 
+## 补充专项调研（不影响 benchmark 主线）
+
+- [x] 2026-03-22：完成 `LTX-2 + Self-Forcing` 实时流式音视频蒸馏方向的专项可行性调研，产出 `20260322-ltx2-self-forcing-feasibility.md`
+
+---
+
 ## Phase 1：模型调研（→ model.md）
 
 **目标**：对 info.md 中所有候选模型逐一调研，整理关键信息，判断是否可在单张 80G A800 上进行推理测试。
@@ -252,3 +258,7 @@ autodl-tmp/avatar-benchmark/output/
 | Phase 2 | 环境配置与权重下载 | [ ] 待 Phase 1 完成 | model.md 补充状态列 |
 | Phase 3 | 素材收集与 input.md | [x] 用户已完成人工筛选 | input.md, input/ 目录 |
 | Phase 4 | 推理生成 | [ ] 待用户确认素材 | output/ 目录 |
+
+## 分支维护
+
+- [x] 归档 phase-3 工作区中的筛选素材、模型运行脚本与调研文档。
