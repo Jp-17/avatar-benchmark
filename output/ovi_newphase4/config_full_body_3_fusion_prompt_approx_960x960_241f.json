@@ -1,0 +1,26 @@
+{
+  "run_id": "full_body_3_fusion_prompt_approx_960x960_241f",
+  "reference": "fusion_forcing ltx23_distilled_compare_20260322_053332",
+  "requested_config": {
+    "image": "input/avatar_img/filtered/full_body/3.png",
+    "prompt": "A cheerful full-body young woman stands facing the camera in a bright indoor scene, speaking directly to the viewer with natural lip sync and a warm smile. She says, Hi everyone, I am really happy to see you today, thank you for being here with me. While talking, she gently waves one hand, alternates small expressive hand gestures near her chest, and lightly sways her head from side to side in a lively and friendly way. Her posture stays relaxed and confident, her eyes stay engaged with the camera, and the motion remains smooth, realistic, and suitable for a front-facing talking avatar video.",
+    "output_path": "distilled_compare_768x768_249f.mp4",
+    "num_frames": 249,
+    "height": 768,
+    "width": 768
+  },
+  "actual_strategy": {
+    "mode": "i2v",
+    "model_name": "960x960_10s",
+    "sample_steps": 30,
+    "solver_name": "unipc",
+    "shift": 5.0,
+    "audio_guidance_scale": 3.0,
+    "video_guidance_scale": 4.0,
+    "cpu_offload": true,
+    "qint8": true,
+    "seed": 42,
+    "output_path": "output/ovi_newphase4/full_body_3_fusion_prompt_approx_960x960_241f.mp4"
+  },
+  "compatibility_note": "Ovi 当前 i2v 稳定路径受 960x960_10s checkpoint 约束，无法像 LTX 那样自由指定 768x768 和 249 帧；本次按最接近的稳定路径执行，实际输出预计为 960x960、约 241 帧。"
+}

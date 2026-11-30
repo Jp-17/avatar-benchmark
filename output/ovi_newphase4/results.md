@@ -38,3 +38,13 @@
 - 推理生成时间：943 秒
 - 日志：/root/autodl-tmp/avatar-benchmark/output/ovi_newphase4/logs/C_full_short.log
 - 失败经验与解决方法：沿用 test/ovi/test.md 中已验证的 qint8 + cpu_offload 稳定路径。
+
+## LTX-2.3 自定义全身对比（2026-03-29）
+
+本次使用[全身参考图 3](../../input/avatar_img/filtered/full_body/3.png) 和相同的讲话提示词，对照 LTX-2.3 的 768×768、249 帧视频。配置中的项目内路径相对于仓库根目录，外部参照由 `reference` 的实验标识和 `requested_config.output_path` 的文件名定位。以下规格通过 ffprobe 读取本地成片得到。
+
+Ovi 使用 `960x960_10s` checkpoint 做图生视频，以该 checkpoint 支持的规格近似匹配参照视频。
+
+| 运行配置 | 实测分辨率 | 视频帧数 | 帧率 | 视频 / 音频编码 |
+| --- | --- | ---: | ---: | --- |
+| [Ovi 近似配置](config_full_body_3_fusion_prompt_approx_960x960_241f.json) | 960×960 | 241 | 24 fps | H.264 / AAC |

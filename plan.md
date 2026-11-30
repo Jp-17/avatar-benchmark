@@ -431,3 +431,4 @@ autodl-tmp/avatar-benchmark/output/
 
 - [x] 编写英文 README，核对四组正式条件及运行记录，并检查目录组织。
 - [x] 在 README 嵌入四组正式条件的视觉对比，补充运行与新模型接入示例。
+- [x] 归档 MOVA 和 Ovi 的三份 LTX-2.3 自定义对比配置，核验成片规格并链接至运行记录。

@@ -1,0 +1,40 @@
+{
+  "run_id": "full_body_3_fusion_prompt_768x768_249f_threestage",
+  "reference": "fusion_forcing ltx23_distilled_compare_20260322_053332",
+  "requested_config": {
+    "image": "input/avatar_img/filtered/full_body/3.png",
+    "prompt": "A cheerful full-body young woman stands facing the camera in a bright indoor scene, speaking directly to the viewer with natural lip sync and a warm smile. She says, Hi everyone, I am really happy to see you today, thank you for being here with me. While talking, she gently waves one hand, alternates small expressive hand gestures near her chest, and lightly sways her head from side to side in a lively and friendly way. Her posture stays relaxed and confident, her eyes stay engaged with the camera, and the motion remains smooth, realistic, and suitable for a front-facing talking avatar video.",
+    "output_path": "distilled_compare_768x768_249f.mp4",
+    "num_frames": 249,
+    "height": 768,
+    "width": 768
+  },
+  "actual_strategy": {
+    "stage1_script": "test/mova/inference_single_safe_save.py",
+    "stage2_script": "test/mova/decode_saved_latents_video_only.py",
+    "stage3_script": "test/mova/decode_saved_latents_audio_mux.py",
+    "ckpt_path": "models/MOVA/weights/MOVA-360p",
+    "cp_size": 1,
+    "height": 768,
+    "width": 768,
+    "num_frames": 249,
+    "num_inference_steps": 30,
+    "offload": "cpu",
+    "remove_video_dit": true,
+    "seed": 42,
+    "enable_video_vae_tiling": true,
+    "video_only_output_path": "output/mova_newphase4/full_body_3_fusion_prompt_768x768_249f_threestage.mp4",
+    "mux_output_path": "output/mova_newphase4/full_body_3_fusion_prompt_768x768_249f_threestage.with_audio.mp4",
+    "video_latents_path": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.video_latents.pt",
+    "audio_latents_path": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.audio_latents.pt"
+  },
+  "monitoring": {
+    "gpu_peak_file": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.gpu_peak",
+    "memory_csv": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.memory.csv",
+    "memory_events_start": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.memory.events.start",
+    "memory_events_end": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.memory.events.end",
+    "status_file": "output/mova_newphase4/logs/full_body_3_fusion_prompt_768x768_249f_threestage.status",
+    "sampling_interval_seconds": 5
+  },
+  "compatibility_note": "本次使用 exact 768x768 / 249f 三阶段策略：先导出 diffusion 结果 latents，再独立加载 video_vae 生成 video-only mp4，最后独立加载 audio_vae 解码并 mux。用于验证 768x768 的失败是否仍发生在 diffusion 阶段。"
+}

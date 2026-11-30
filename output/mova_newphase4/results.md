@@ -38,3 +38,14 @@
 - 推理生成时间：461 秒
 - 日志：/root/autodl-tmp/avatar-benchmark/output/mova_newphase4/logs/C_full_short.log
 - 失败经验与解决方法：沿用 test/mova/test.md 中已验证的固定 97 帧短视频路径。
+
+## LTX-2.3 自定义全身对比（2026-03-29）
+
+本次使用[全身参考图 3](../../input/avatar_img/filtered/full_body/3.png) 和相同的讲话提示词，对照 LTX-2.3 的 768×768、249 帧视频。配置中的项目内路径相对于仓库根目录，外部参照由 `reference` 的实验标识和 `requested_config.output_path` 的文件名定位。以下规格通过 ffprobe 读取本地成片得到。
+
+早先的单进程尝试在 768×768 下收到 SIGKILL。下表记录随后采用的三阶段运行：先导出扩散采样的 latents，再分别解码视频和音频并合成 MP4。三阶段脚本的路径保存在配置中，脚本本身尚未归档到 master。
+
+| 运行配置 | 实测分辨率 | 视频帧数 | 帧率 | 视频 / 音频编码 |
+| --- | --- | ---: | ---: | --- |
+| [512×512 三阶段配置](config_full_body_3_fusion_prompt_512x512_249f_threestage.json) | 512×512 | 249 | 24 fps | H.264 / AAC |
+| [768×768 三阶段配置](config_full_body_3_fusion_prompt_768x768_249f_threestage.json) | 768×768 | 249 | 24 fps | H.264 / AAC |
