@@ -426,3 +426,8 @@ autodl-tmp/avatar-benchmark/output/
 - 本轮按用户最新顺序执行：`OmniAvatar -> InfiniteTalk -> LongCat-Video-Avatar -> SoulX-FlashTalk`。
 - 四个脚本都已补齐 `config.json`、`results.md`、显存峰值、音视频时长、失败记录与可重跑跳过逻辑；执行前已通过 `bash -n` 静态检查。
 - `SoulX-FlashTalk` 旧探针目录 `output/soulx_flashtalk_newphase4_longaudio/` 仅保留历史排查信息；正式结果统一写入 `output/soulx_flashtalk_newphase4_longaudio_official/`。
+
+## 仓库文档维护
+
+- [x] 编写英文 README，核对四组正式条件及运行记录，并检查目录组织。
+- [x] 在 README 嵌入四组正式条件的视觉对比，补充运行与新模型接入示例。

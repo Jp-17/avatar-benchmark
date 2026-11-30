@@ -8,7 +8,9 @@
 
 ```
 autodl-tmp/avatar-benchmark/
-├── claude.md          # 本文件：项目说明与 AI 工作规范
+├── README.md          # 英文项目首页与测试结果导航
+├── AGENTS.md          # 本文件：项目说明与 AI 工作规范
+├── test/              # 各模型推理脚本、配置与运行说明
 ├── progress.md        # 任务执行记录文档
 ├── plan.md            # 项目计划（各 Phase 任务与进度）
 ├── info.md            # 项目背景信息（模型列表、评估标准）
